@@ -1,0 +1,26 @@
+const criptosIndex = [
+    { "_symbol": "BTCUSD", "_n": "Bitcoin vs Dólar", "_p": 30000.50, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 1, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "ETHUSD", "_n": "Ethereum vs Dólar", "_p": 2000.75, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "LTCUSD", "_n": "Litecoin vs Dólar", "_p": 150.20, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "XRPUSD", "_n": "Ripple vs Dólar", "_p": 0.50, "_type": "cripto", "_r": 0.001, "_v": 800, "_pip": 0.001, "_f": 3, "_c": 0.0001, "_t": new Date().getTime() },
+    { "_symbol": "BCHUSD", "_n": "Bitcoin Cash vs Dólar", "_p": 300.00, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "DOTUSD", "_n": "Polkadot vs Dólar", "_p": 6.50, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "LINKUSD", "_n": "Chainlink vs Dólar", "_p": 25.30, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "ADAUSD", "_n": "Cardano vs Dólar", "_p": 0.32, "_type": "cripto", "_r": 0.001, "_v": 800, "_pip": 0.001, "_f": 3, "_c": 0.0001, "_t": new Date().getTime() },
+    { "_symbol": "SOLUSD", "_n": "Solana vs Dólar", "_p": 35.40, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "MATICUSD", "_n": "Polygon vs Dólar", "_p": 1.20, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "DOGEUSD", "_n": "Dogecoin vs Dólar", "_p": 0.05, "_type": "cripto", "_r": 0.0001, "_v": 1000, "_pip": 0.0001, "_f": 3, "_c": 0.00001, "_t": new Date().getTime() },
+    { "_symbol": "SHIBUSD", "_n": "Shiba Inu vs Dólar", "_p": 0.00001, "_type": "cripto", "_r": 0.000001, "_v": 800, "_pip": 0.000001, "_f": 4, "_c": 0.000001, "_t": new Date().getTime() },
+    { "_symbol": "XLMUSD", "_n": "Stellar vs Dólar", "_p": 0.12, "_type": "cripto", "_r": 0.001, "_v": 800, "_pip": 0.001, "_f": 3, "_c": 0.0001, "_t": new Date().getTime() },
+    { "_symbol": "AVAXUSD", "_n": "Avalanche vs Dólar", "_p": 18.00, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "LUNAUSD", "_n": "Terra vs Dólar", "_p": 1.50, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "FILUSD", "_n": "Filecoin vs Dólar", "_p": 8.20, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "AAVEUSD", "_n": "Aave vs Dólar", "_p": 100.50, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "COMPUSD", "_n": "Compound vs Dólar", "_p": 200.00, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "SANDUSD", "_n": "The Sandbox vs Dólar", "_p": 0.70, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "MANAUSD", "_n": "Decentraland vs Dólar", "_p": 0.90, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "CHZUSD", "_n": "Chiliz vs Dólar", "_p": 0.25, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "GRTUSD", "_n": "The Graph vs Dólar", "_p": 0.15, "_type": "cripto", "_r": 0.01, "_v": 800, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() },
+    { "_symbol": "NANOUSD", "_n": "Nano vs Dólar", "_p": 1.00, "_type": "cripto", "_r": 0.01, "_v": 1000, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime() }
+  ]
+  

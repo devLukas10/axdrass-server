@@ -1,0 +1,144 @@
+const fs = require('fs');
+const {create, updateOne, updateManySeries} = require('../private/create-indexs');
+const {paresIndex} = require('../data/pares');
+var day = 30;
+var mounth = 11; // last 12 m
+var startDate = Date.UTC(2024, mounth, day, 0, 0, 0, 0) ; // hora de início
+var endDate = Date.now();
+var swithTime = endDate - startDate;
+var swithMin = swithTime / 60000;
+var time = swithMin; // 31D
+//
+function InitIndex (ls){
+    let p = {
+        s: ls._symbol,
+        n: ls._n,
+        time: startDate,
+        open: parseFloat( ls._p),
+        high: parseFloat( ls._p),
+        low: parseFloat( ls._p),
+        close: parseFloat( ls._p),
+        volume: 0,
+        pip: ls._pip,
+        value: parseFloat( ls._p),
+        type: ls._type,
+        r: ls._r,
+        f: ls._f,
+        c: ls._c,
+        v: ls._v,
+        path: ls.path,
+    };
+    var data = [p];
+    for (let x = 0; x < time; x++){
+        let br = data[data.length -1];
+        for (let a = 0; a < 20; a ++){
+            const r = Math.floor(Math.random() * (-2 - 2 + 1)) + 2;
+            const r2 = Math.floor(Math.random() * (-3 - 3 + 1)) + 3;
+            const rate = p.c === 0.02 ? r2 : r;
+            var close = br.close + rate / 100;            
+            br.high = Math.max(br.high, close);
+            br.low = Math.min(br.low, close);
+            br.close = close;
+            br.volume = close;
+        }
+        br = {...br, 
+            time: br.time += 60 * 1000,
+            open: br.close,
+            close: br.close, 
+            high: br.close, 
+            low: br.close,
+            volume: 0
+       }
+       data.push(br);
+    }
+    create(p.path, p.s, data);
+    const resut = data.slice(-1);
+    data = [];
+    return resut;
+}
+//  IndexAutoTradings
+function IndexAutoTradings(candles,datas = [], time_close){
+    let last = candles[candles.length - 1]
+    let p = last;
+    const bars = []
+    var series = datas;
+    const interval = 60; // 1M
+    const saveInterval = 60 * 1 * 5; // 5M
+    var start_time = new Date().getTime() + 5 * 1000;  // 5s
+    let time = getInterval({timeout: interval, time:last.time});    // 1M
+    let savedatatimes = getInterval({timeout: saveInterval, time: last.time});  // 5H
+    // starting streamings...
+    async function startStreamings(){
+        const date = new Date().getTime();
+        const r = (Math.floor(Math.random() * (-2 - 2 + 1)) + 2) / 100 ;
+        const r2 = (Math.floor(Math.random() * (-3 - 3 + 1)) + 3) / 100;
+        const rate = p.c === 0.02 ? r2 : r;
+        let br = series[series.length -1];
+        //let endPip = 100;
+        const close = br.close + r;
+        if(date < time){
+            //  auto trades in 30s
+            if(date >= start_time){
+                p = {
+                    ...p,
+                    high: Math.max(p.high, p.close),
+                    low: Math.min(p.low, p.close),
+                    volume: Math.abs(p.close),
+                    close: close,
+                    value: close
+                };
+                br.high =  Math.max(br.high, br.close);
+                br.low = Math.min(br.low, br.close);
+                br.volume = Math.abs(p.close);
+                br.close = close;
+                start_time = new Date().getTime() + Math.floor(Math.random() * 6) * 1000;   // 5s
+            }
+            updateOne(br, false); // update file
+            bars.push(p);
+            if (bars.length > 5){bars.shift();}
+        }
+        else if (date >= savedatatimes){
+            savedatatimes = getInterval({timeout: saveInterval, time: savedatatimes});
+            updateManySeries(p.path, p.s);
+            console.log('\n\t update stock...')
+        }
+        else{
+            p = {
+                ...p,
+                open: p.close,
+                time: time,
+                high: p.close,
+                low: p.close,
+                volume: 0,
+                close: p.close,
+                value: p.close
+            };
+            time = getInterval({timeout: interval, time});
+            series.push(p);
+            bars.push(p);
+            updateOne(p, true); // update file
+            if (series.length > 5){series.shift();}
+        }
+        
+    }    
+    setInterval(()=>{ startStreamings(); }, 500);
+    function getInterval({timeout, time}){
+        const intervalByMin = interval * 1000;
+        const startTime = new Date(Math.floor(time / intervalByMin) * intervalByMin);
+        const end = new Date(startTime).getTime() + (timeout * 1000);
+        return new Date(end).getTime();
+    }
+    return {bars, series};
+}
+/*
+paresIndex.forEach(async (ls) =>{
+    if(fs.existsSync(ls.path+ls._symbol+'.bson') !== true){
+        InitIndex(ls);
+        console.log('\n**** Writing new datas ****');
+    }else{ console.log('\n**** Just writted... ****')}
+});
+*/
+//
+module.exports = {
+    IndexAutoTradings,
+}
