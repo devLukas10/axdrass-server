@@ -1,11 +1,11 @@
 const nodemail = require('nodemailer');
-const SMTP_CONFIG = require('./setup');
-const transporter = nodemail.createTransport(SMTP_CONFIG);
+const {PRODUC, DEV} = require('./setup');
+const transporter = nodemail.createTransport(DEV);
 
 async function sendEmails({subject, text, html, to}) {
     try{
         const result = await transporter.sendMail({
-            from: 'inomarket@inomarket.online',
+            //from: 'inomarket@inomarket.online',
             subject: subject,
             text: text,
             to: to,
@@ -13,7 +13,7 @@ async function sendEmails({subject, text, html, to}) {
         });
         return "sucess";
     }
-    catch{ console.log('err to send...')}
+    catch (err){ console.log(err)}
 }
 
 module.exports = {sendEmails};

@@ -1,6 +1,5 @@
 const {App} = require('../../config/express.config');
-const {sendEmails} = require('../../service/email-send');
-const {EmailDepositFounded} = require('../../service/template/Altert-email');
+const backup = require('../../private/backup');
 const {
 createNotifications,
 findAllUsersAccount,
@@ -9,7 +8,7 @@ updateNotificationsById,
 findAllTradeHistoryBy,
 updateTradeHistoryById,
 } = require('../../private/db-config-models');
-
+const {emailWithdrawsConfirmad} = require('../../service/views/template-exported');
 // send notifications for all users
 App.post('/api/v3/admin/send/notifications', (req, res)=>{
     const datas = req.body;
@@ -46,14 +45,16 @@ App.post('/api/v3/admin/get/withdraws/request/by', async (req, res)=>{
 App.post('/api/v3/admin/confirm/withdraws/request/by', async (req, res)=>{
     const datas = req.body;
     const accountsdb = findAllUsersAccount();
-    const account = accountsdb.filter(ls => ls._userid === datas._userid)[0];
+    const account = accountsdb.filter(ls => ls._userid === datas._userId)[0];
     const {_firstname, _email} = account;
-    /*
-    const html = EmailVerifyWithdraws(req.body);
-    sendEmails({subject: subjet, html, to: _email});
-    */
     updateTradeHistoryById(datas);
+    emailWithdrawsConfirmad({username: _firstname, to: _email, subjet: "Seu saque foi aprovada", data: datas});
     return res.json('sucess');
-})
+});
+//
 
 //  for backup
+App.post('/api/v3/admin/config/get-all/datas/backup', async (req, res)=>{
+    const result = backup();
+    res.json(result);
+});

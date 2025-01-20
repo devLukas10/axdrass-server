@@ -1,6 +1,5 @@
 const {App} = require('../../config/express.config');
-const {sendEmails} = require('../../service/email-send');
-const {EmailDepositFounded} = require('../../service/template/Altert-email');
+const {emailDepositFounded} = require('../../service/views/template-exported');
 const {
 findUsersAccountBy,
 findAllTradesAccounts,
@@ -42,8 +41,9 @@ App.post('/api/v3/admin/create/deposit/by/users', (req, res)=>{
     if(responce  === "sucess"){
         const {_firstname, _email} = users;
         var date = new Date().toLocaleString();
-        const html = EmailDepositFounded(_firstname, datas._amount, datas._name, datas._login);
-        const resEmail = sendEmails({subject: `Seus fundos estão prontos para negociação (${date})`,to: _email, html,})
+        emailDepositFounded({username: _firstname, amount: datas._amount, name: datas._name, login: datas._login,
+            to: _email, subjet: `Seus fundos estão prontos para negociação (${date})`
+        })
         return res.json('sucess');   
     }
     return false

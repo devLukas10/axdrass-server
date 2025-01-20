@@ -1,6 +1,4 @@
 const {App} = require('../../config/express.config');
-const {sendEmails} = require('../../service/email-send');
-const emailConfirmTemplate = require('../../service/template/email-confirm');
 const {
     AlertAccounts1, 
     UpdatePassemailCheck,
@@ -12,40 +10,47 @@ findUsersAccountBy,
 createUserAccounts,
 updateUserAccounts,
 } = require('../../private/db-config-models');
+//
+const {
+    sendAlertEmail,
+    emailConfirm,
+    emailPasswordCheck,
+    emailPasswordUpdated,
+    emailVerifyWithdraws,
+} = require('../../service/views/template-exported');
 // valid e-mails
 App.post('/api/v3/ino-markets/auth/users/emails', async (req, res)=>{
     const {username,codes,email,is, subjet} = req.body;
     const user_one = findUsersAccountBy(email);
-    console.log(codes)
+    console.log(codes, req.body._codes)
     if ( is === "verify-email" ){
         if ( user_one !== false ){
             if(user_one._email === email){
                 const {_email, _firstname} = user_one;
-                const html = AlertAccounts1({username: _firstname});
-                sendEmails({subject: "Alerta de segurança, tentativa de criação de uma nova conta axdrass", to: _email, html});
+                sendAlertEmail({to: _email, username: _firstname});
                 res.json('err');
+                return
             }else{
-                const html = emailConfirmTemplate({username, codes});
-                sendEmails({subject: subjet, to: email, html});
+                emailConfirm({to: email, code: codes, subjet, username: '' })
                 res.json('sucess');
+                return
             }
         } else {
-            const html = emailConfirmTemplate({username, codes});
-            sendEmails({subject: subjet, to: email, html});
+            emailConfirm({to: email, code: codes, subjet, username: username })
             res.json('sucess');
+            return
         }
     }
     else if(is === 'password-email'){
         if( user_one !== false ){
             const {_email, _firstname} = user_one;
-            const html = UpdatePassemailCheck({username: _firstname, codes});
-            sendEmails({subject: subjet, to: email, html});
+            emailPasswordCheck({username: _firstname, to: _email, code: codes, subjet});
             res.json(user_one);
+            return;
         }else{res.json('err');}
     }
     else if(is === 'withdraw-confim'){
-        const html = EmailVerifyWithdraws(req.body);
-        sendEmails({subject: subjet, html, to: email});
+        emailVerifyWithdraws({data: req.body});
         res.json("sucess");
     }
 });
@@ -72,7 +77,6 @@ App.post('/api/v3/ino-markets/auth/users/login/accounts', async (req, res)=>{
 App.post('/api/v3/ino-markets/auth/users/update/accounts', async (req, res)=>{
     const datas = req.body;
     updateUserAccounts(datas);
-    var html = passwordUpdatedSucess({username: datas._firstname});
-    sendEmails({subject: "Palavra passe atualizado com sucesso.", to: datas._email, html});
+    emailPasswordUpdated({username: datas._firstname, to: datas._email, subjet: "Palavra passe atualizado com sucesso."});
     res.json('sucess');
 });

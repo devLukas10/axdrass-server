@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{padding: 0; margin: 0; font-family: Arial, sans-serif;}
+        p{
+            text-align: left;
+            font-size: 10pt;
+            max-width: 95%;
+        }
+        span{font-size: 10pt;}
+        a{text-decoration: none; color: #006eff;}
+    </style>
+</head>
+<body>
+    <div style="width: 100%;height: 100vh;display: block;" >   
+        <!-- -->
+        <div style="width: 100%; height: 180px; background-color: #ffd900;">
+            <br> 
+            <h1 style="color: #000; font-size: 28pt; width: 100%;text-align: center; font-weight: 500;">axdrass</h1>
+            <h1 style="color: #000; font-size: 11pt; width: 100%;text-align: center; font-weight: 500;">
+                <a href="#" style="padding: 10px;text-decoration: none; color: #000; border: 1px solid #000;">CLIENTE LOGIN</a>
+            </h1>
+        </div>
+        <div style="width: 100%; background-color: #fcfbee;">
+            <!-- body -->
+            <div style="width: 80%; margin: 0 20px 0 20px;padding: 20px; border-radius: 10px; background-color: #ffffff;">
+                <h1 style="font-size: 18pt;">
+                    Confirma o seu <br> saque
+                </h1> <br>
+                <span>Olá <%= data._username %>,</span>
+                <br> <br>
+                <p style="font-size: 10pt;">
+                    Recebemos a sua solicitação de saque.
+                    <br> <br>
+                    <b>
+                        Por segurança, antes de <br>
+                        processarmos, precisamos que você <br>
+                        aprove este saque, utilizando o <br>
+                        código de segurança abaixo.
+                   </b> <br> <br>
+                </p> 
+
+                <div style="background-color: #ebf0f9;width: 95%;border-radius: 10px; padding: 2px;">
+                    <div style="display: flex;align-items: center;">
+                        <span style="color: #808b9e; width: 150px; font-size: 9pt; padding: 15px;">Montante:</span>
+                        <h1 style="font-size: 10pt; background-color: #fff; padding: 15px; width: 100%; margin: 2px;">
+                            <%= data._amount %> AOA
+                        </h1>
+                    </div>
+                    <div style="display: flex;align-items: center;">
+                        <span style="color: #808b9e; width: 150px; font-size: 9pt; padding: 15px;">Conta:</span>
+                        <h1 style="font-size: 10pt; background-color: #fff; padding: 15px; width: 100%; margin: 2px;">
+                            <%= data._name %>
+                        </h1>
+                    </div>
+                    <div style="display: flex;align-items: center; ">
+                        <span style="color: #808b9e;  width: 150px; font-size: 9pt; padding: 15px;">Metódos</span>
+                        <h1 style="font-size: 10pt; background-color: #fff; padding: 15px; width: 100%; margin: 2px;">
+                            <%= data._method %>
+                        </h1>
+                    </div>
+                    <div style="display: flex;align-items: center; ">
+                        <span style="color: #808b9e;  width: 150px; font-size: 9pt; padding: 15px;">Titular</span>
+                        <h1 style="font-size: 10pt; background-color: #fff; padding: 15px; width: 100%; margin: 2px;">
+                            <%= data._user %>
+                        </h1>
+                    </div>
+                    <div style="display: flex;align-items: center; ">
+                        <span style="color: #808b9e;  width: 150px; font-size: 9pt; padding: 15px;">IBAN, Número</span>
+                        <h1 style="font-size: 10pt; background-color: #fff; padding: 15px; width: 100%; margin: 2px;">
+                            <%= data._nib %>
+                        </h1>
+                    </div>
+                </div>
+                <br>
+                <p>
+                    <h1 style="width: 85%; font-size: 18pt; background-color: #ffd900; text-align: center;padding: 20px; border-radius: 10px;">
+                        <%= data._codes %>
+                    </h1>
+                    Se você não fez essa solicitação. <br>
+                    entre em contato conosco <br>
+                    imediatamente para que possamos <br>
+                    tomar medidas para proteger a sua conta.
+                </p>
+                <br>
+            </div>
+            <!-- -->
+            <div style="width: 80%; margin: 0 20px 0 20px; padding: 20px; background-color: #fcea85; border-radius: 10px;">
+                <h1 style="font-size: 15pt;">Tem alguma questão?</h1>
+                <p>
+                    Estamos aqui para ajudar por 12 por dia, 6 dias por semanas.
+                    Podes inicial <a href="#">uma conversa no nosso chat,</a> ou por e-mail
+                    <a href="#">help@axdrass.pro</a>
+                </p>
+            </div>
+            <div style="width: 80%; margin: 0 20px 0 20px;padding: 20px; background-color: #ffffff00; ">
+                <h1 style="font-size: 15pt;">Links úteis</h1> <br>
+                <li style="text-align: left;font-size: 10pt;">Confira nossas ideias de troca no
+                    <a href="#">Instagram</a>
+                </li> <br>
+                <li style="text-align: left;font-size: 10pt;">Encontre os próximos eventos que movimentam o mercado com nosso
+                    <a href="#">Calendário Econômico</a>
+                </li> <br>
+                <li style="text-align: left;font-size: 10pt;">Calcule a margem necessária, tamanhos de posição, swaps, 
+                    alavancagem e muito mais em nossas
+                    <a href="#"> Calculadoras Rápidas</a>
+                </li> <br>
+                <li style="text-align: left;font-size: 10pt;">	Veja o nosso histórico e os nossos spreads ao vivo para qualquer ativo com a nossa
+                    <a href="#"> Ferramenta de Spreads</a>
+                </li> <br>
+            </div>
+            <div style="width: 80%; margin: 0 20px 0 20px; padding: 20px; background-color: #ffffff;border-radius: 10px;">
+                <h1 style="font-size: 15pt;">Apoio</h1>
+                <p>
+                    Estamos trabalhando sem parar para responder a quaisquer perguntas que você possa ter
+                </p>
+                <li style="text-align: left;font-size: 10pt;">	Encontre respostas em nossa
+                    <a href="#">página de perguntas frequentes</a>
+                </li> <br>
+                <li style="text-align: left;font-size: 10pt;">Envie uma solicitação de suporte em
+                    <a href="#">help@axdrass.pro</a>
+                </li> <br>
+                <li style="text-align: left;font-size: 10pt;">Calcule a margem necessária, tamanhos de posição, swaps, 
+                    alavancagem e muito mais em nossas
+                    <a href="#"> Calculadoras Rápidas</a>
+                </li> <br>
+                <li style="text-align: left;font-size: 10pt;">
+                    <a href="#">Inicie um chat ao vivo em nosso site,</a>
+                    Veja o nossoestamos disponíveis 24 horas por dia, 7 dias por semana
+                </li> <br> <br> <br>
+                <hr> <br>
+                <p>
+                    *As informações contidas neste e-mail são apenas informações gerais. 
+                    Qualquer conselho é apenas um conselho geral. Nem os seus objetivos
+                    pessoais, situação financeira ou necessidades foram levados 
+                    em consideração. Por conseguinte, deve considerar o grau de 
+                    adequação do aconselhamento (caso exista) a esses objetivos,
+                    situação financeira e necessidades, antes de dar seguimento ao 
+                    aconselhamento. <br><br>
+    
+                    axdrass é um nome comercial 
+                    da empresa Inovetch Prestação de Serviços em Angola, 
+                    regulada pelo Guiché e licenciada para realizar um negócio de 
+                    serviços financeiros em Angola sob a Licença 
+                    de Serviços Financeiros Angolana Nº 55***.<br>
+                    como a axdrass é uma corretora
+                    de valores mobiliários registrada regulada pela Financial 
+                    Services.
+                </p>
+                <br>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 function emailConfirmTemplate({codes, username}){
     return `
-         <div style="width: 100%;height: 100vh;display: block;
+        <div style="width: 100%;height: 100vh;display: block;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;"
         >   
         <div style="width: 100%;">
