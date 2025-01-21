@@ -1,11 +1,11 @@
 const nodemail = require('nodemailer');
 const {PRODUC, DEV} = require('./setup');
-const transporter = nodemail.createTransport(DEV);
+const transporter = nodemail.createTransport(PRODUC);
 
 async function sendEmails({subject, text, html, to}) {
     try{
         const result = await transporter.sendMail({
-            //from: 'inomarket@inomarket.online',
+            from: 'service@axdrass.pro',
             subject: subject,
             text: text,
             to: to,

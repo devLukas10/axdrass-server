@@ -1,9 +1,10 @@
 const fs = require('fs');
 const {create, updateOne, updateManySeries} = require('../private/create-indexs');
 const {paresIndex} = require('../data/pares');
-var day = 10;
-var mounth = 1; // last 12 m
+var day = 19;
+var mounth = 0; // last 12 m
 var startDate = Date.UTC(2025, mounth, day, 0, 0, 0, 0) ; // hora de início
+console.log(new Date(startDate))
 var endDate = Date.now();
 var swithTime = endDate - startDate;
 var swithMin = swithTime / 60000;
@@ -91,7 +92,7 @@ function IndexAutoTradings(candles,datas = [], time_close){
                 br.low = Math.min(br.low, br.close);
                 br.volume = Math.abs(p.close);
                 br.close = close;
-                start_time = new Date().getTime() + Math.floor(Math.random() * 6) * 1000;   // 5s
+                start_time = new Date().getTime() + (Math.floor(Math.random() * (-5 - 5 + 3)) + 5) * 1000;   // 5s
             }
             updateOne(br, false); // update file
             bars.push(p);

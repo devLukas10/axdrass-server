@@ -283,7 +283,7 @@ function setTrades ({order}){
     const datas = IndexsDb.findOne(items.path, _assetName);
     const _volume = order._volume * 100;
     var p = datas[0];
-    const cotes =  0.002
+    const cotes =  0.001
     if (order._orderType === 'buy' || order._orderType === 'buy-limit'){
         var interval = setInterval(()=>{
             if (time < _volume){

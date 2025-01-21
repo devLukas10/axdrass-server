@@ -4,8 +4,8 @@ module.exports = {
         port: 465,                  // Porta SMTP (465 para SSL, 587 para TLS)
         secure: true,               // true para SSL, false para TLS
         auth: {
-            user: 'lucasveraz102000@gmail.com', // Seu e-mail Zoho
-            pass: 'adminLucas10?',           // Sua senha ou senha de aplicativo
+            user: 'service@axdrass.pro', // Seu e-mail Zoho
+            pass: 'adminAxdrass10?',           // Sua senha ou senha de aplicativo
         },
     },
     DEV: {
