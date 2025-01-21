@@ -4,6 +4,7 @@ const {findAll} = require('../../../private/create-indexs');
 const {paresIndex} = require('../../../data/pares');
 const {GroupCandlesByTimes} = require('../../../config/trade-options');
 const {Streamings, endDay} = require('../../../indexs/streamings');
+const checkTime = require('../post/close-markets');
 // =======================================
 wss3.on('connection', async (ws, req)=>{
     const params = url.parse(req.url, true).query //
@@ -11,11 +12,17 @@ wss3.on('connection', async (ws, req)=>{
     const {symbol} = params;
     const item = paresIndex.filter(ls => ls._symbol === symbol)[0];
     if (item) {
+        if (checkTime()){ return;} // fechar o mercado...
+        //
         const indexs = findAll(item.path, item._symbol);
         const serie_datas = GroupCandlesByTimes(indexs.slice(-200), interval);
         const klines = GroupCandlesByTimes(indexs.slice(-200), interval);
         const streaming = Streamings[symbol].bars;
-        setTimeout(()=>{IndexStreamings(streaming, klines, interval, item._v, serie_datas);}, 300);
+        setTimeout(()=>{
+            if (checkTime()){ return;} // fechar o mercado...
+            //
+            IndexStreamings(streaming, klines, interval, item._v, serie_datas);
+        }, 300);
     }  
     //
     function IndexStreamings(datas=[],series = [], interval = 60, rates=1000, serie_datas){
@@ -39,6 +46,9 @@ wss3.on('connection', async (ws, req)=>{
         var intervalSr;
         if (intervalSr){ clearInterval(intervalSr); }
         intervalSr = setInterval(()=>{
+            
+            if (checkTime()){ return;} // fechar o mercado...
+            //
             let newPrice = datas[datas.length - 1];
             const date = new Date().getTime();
             if(date < time){

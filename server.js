@@ -6,11 +6,12 @@ require('./routes/admin/get-clients-data');
 require('./routes/admin/admin-options');
 //
 require('./indexs/streamings');  // start streamings
-//zrequire('./routes/quotes/wss/ws-send-streaming'); // ws-send-streaming
+require('./routes/quotes/wss/ws-send-streaming'); // ws-send-streaming
 require('./routes/quotes/wss/ws-send-datas-to-client'); // ws-send-datas-to-client
 require('./routes/quotes/post/render-data-to-client');
 //
-const {server} = require('./config/express.config');
+const {server, App} = require('./config/express.config');
+App.get('/', (req, res) => res.send('server is running...'))
 /*
 setInterval(() => {
     const memoryUsage = process.memoryUsage();

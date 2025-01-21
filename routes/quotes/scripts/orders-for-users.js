@@ -8,6 +8,7 @@ updateOrderBy,
 removeOrderBy,
 } = require('../../../private/db-config-models');
 const {getTakeProfitBuy, getTakeProfitSell,GetMargins} = require('../../../config/trade-options');
+const checkTime = require('./../post/close-markets');
 //
 const IndexsDb = require('../../../private/create-indexs');
 const {paresIndex} = require('../../../data/pares');
@@ -52,14 +53,22 @@ if (!accounts){return  wss.send(JSON.stringify({ ev:'users-datas', accounts: {},
 //
 if (orders.length > 0){
     startIntrval = setInterval(()=>{
+        if (checkTime()){
+            wss.send(JSON.stringify({ ev:'users-datas', accounts, orders: orders? orders : [], market: true } ));
+           return;
+        }
+        //
         var newOrder = startOrdersStreamings(wss,orders, accounts, startIntrval, startIntrval2);
         var accounUpd = accountsStreamings(wss, orders, accounts, startIntrval, startIntrval2);
         return wss.send(JSON.stringify({ ev:'users-datas', accounts: accounUpd, orders: newOrder,  } ));
     }, 500);
     return
 }
-// clean emailsend
-
+// fechar o mercado...
+if (checkTime()){
+     wss.send(JSON.stringify({ ev:'users-datas', accounts, orders: orders? orders : [], market: true } ));
+    return;
+} 
 //
 return wss.send(JSON.stringify({ ev:'users-datas', accounts, orders: orders? orders : [],  } ));
 

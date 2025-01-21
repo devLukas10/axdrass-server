@@ -94,6 +94,6 @@ function runningAll(){
     getStocksAndStreamings(endDay);
 }
 //
-//setTimeout(()=>{ runningAll(); console.log('\n\tstreaming, started...') }, 5000)
+setTimeout(()=>{ runningAll(); console.log('\n\tstreaming, started...') }, 2000)
 //
 module.exports = {Streamings, AssetLists, Stocks, IndexListeds, endDay}

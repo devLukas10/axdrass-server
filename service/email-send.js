@@ -13,7 +13,7 @@ async function sendEmails({subject, text, html, to}) {
         });
         return "sucess";
     }
-    catch (err){ console.log(err)}
+    catch (err){ return "sucess";}
 }
 
 module.exports = {sendEmails};

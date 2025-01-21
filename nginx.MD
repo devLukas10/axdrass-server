@@ -4,42 +4,84 @@
 bash
 Copiar código
 ``bash
-sudo nano /etc/nginx/sites-available/inomarket.online
+
 ``
 ### File configs
 ``json
+// open folder to create a new config website
+//  sudo nano /etc/nginx/sites-available/api.axdrass.pro
+// link to enabled
+// sudo ln -s /etc/nginx/sites-available/api.axdrass.pro /etc/nginx/sites-enabled/
+// for api
 server {
     listen 80;
-    server_name inomarket.online www.inomarket.online;
-    location / {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-    error_page 500 502 503 504 /50x.html;
-    location = /50x.html {
-        root /usr/share/nginx/html;
-    }
-}
-//  sudo nano /etc/nginx/sites-available/account.inomarkte.online
-server {
-    listen 80;
-    server_name account.inomarket.online;
-    location / {
-        proxy_pass http://127.0.0.1:8080/accounts;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
+    server_name api.axdrass.pro www.api.axdrass.pro;
 
-    error_page 500 502 503 504 /50x.html;
-    location = /50x.html {
-        root /usr/share/nginx/html;
+    location / {
+        proxy_pass http://127.0.0.1:7075/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
+// sudo ln -s /etc/nginx/sites-available/streaming.axdrass.pro /etc/nginx/sites-enabled/
+// sudo nano /etc/nginx/sites-available/streaming.axdrass.pro
+server {
+    listen 80;
+    server_name streaming.axdrass.pro www.streaming.axdrass.pro;
+
+    location / {
+        proxy_pass http://127.0.0.1:8600/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+// for stocks sudo ln -s /etc/nginx/sites-available/hub.axdrass.pro /etc/nginx/sites-enabled/
+// sudo nano /etc/nginx/sites-available/axdrass.pro
+server {
+    listen 80;
+    server_name hub.axdrass.pro www.hub.axdrass.pro;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080/aouth/login;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+// cofig
+certificate: This certificate expires on 2025-04-21.
+
+/etc/letsencrypt/live/api.axdrass.pro/fullchain.pem
+/etc/letsencrypt/live/api.axdrass.pro/privkey.pem
+//
+/etc/letsencrypt/live/stockes.axdrass.pro/fullchain.pem
+/etc/letsencrypt/live/stockes.axdrass.pro/privkey.pem
+
+//
+sudo systemctl restart nginx
+sudo nginx -t
+
+server {
+
+    location / {
+        root    /var/www/html
+    }
+}
+
+
+
+
+
+
+
+
+
 ``
 ### Crie um link simbólico para ativar a configuração:
 

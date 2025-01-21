@@ -1,10 +1,10 @@
 const fs = require('fs');
 const {create, updateOne, updateManySeries} = require('../private/create-indexs');
 const {paresIndex} = require('../data/pares');
-var day = 19;
+const checkTime = require('../routes/quotes/post/close-markets');
+var day = 20;
 var mounth = 0; // last 12 m
 var startDate = Date.UTC(2025, mounth, day, 0, 0, 0, 0) ; // hora de início
-console.log(new Date(startDate))
 var endDate = Date.now();
 var swithTime = endDate - startDate;
 var swithMin = swithTime / 60000;
@@ -68,6 +68,7 @@ function IndexAutoTradings(candles,datas = [], time_close){
     var start_time = new Date().getTime() + 5 * 1000;  // 5s
     let time = getInterval({timeout: interval, time:last.time});    // 1M
     let savedatatimes = getInterval({timeout: saveInterval, time: last.time});  // 5H
+    let isclosed = false;
     // starting streamings...
     async function startStreamings(){
         const date = new Date().getTime();
@@ -92,37 +93,60 @@ function IndexAutoTradings(candles,datas = [], time_close){
                 br.low = Math.min(br.low, br.close);
                 br.volume = Math.abs(p.close);
                 br.close = close;
-                start_time = new Date().getTime() + (Math.floor(Math.random() * (-5 - 5 + 3)) + 5) * 1000;   // 5s
+                start_time = new Date().getTime() + (Math.floor(Math.random() * (5 - 3 + 1))) + 3 * 1000;   // 5s
             }
             updateOne(br, false); // update file
             bars.push(p);
             if (bars.length > 5){bars.shift();}
+            isclosed = true;
         }
         else if (date >= savedatatimes){
-            savedatatimes = getInterval({timeout: saveInterval, time: savedatatimes});
+            if (!isclosed){
+                isclosed = true;
+                time = getInterval({timeout: interval, time: new Date().getTime()});
+                savedatatimes = getInterval({timeout: saveInterval, time: new Date().getTime()});
+                saved(); /* saving...*/
+                return
+            }
+            // update db
             updateManySeries(p.path, p.s);
-            console.log('\n\t update stock...')
+            savedatatimes = getInterval({timeout: saveInterval, time: savedatatimes});
         }
         else{
-            p = {
-                ...p,
-                open: p.close,
-                time: time,
-                high: p.close,
-                low: p.close,
-                volume: 0,
-                close: p.close,
-                value: p.close
-            };
-            time = getInterval({timeout: interval, time});
-            series.push(p);
-            bars.push(p);
-            updateOne(p, true); // update file
-            if (series.length > 5){series.shift();}
+            if (!isclosed){
+                isclosed = true;
+                time = getInterval({timeout: interval, time: new Date().getTime()});
+                savedatatimes = getInterval({timeout: saveInterval, time: new Date().getTime()});
+                saved(); /* saving...*/
+                return
+            }
+            saved(); /* saving...*/ 
         }
-        
     }    
-    setInterval(()=>{ startStreamings(); }, 500);
+    setInterval(()=>{
+        if (checkTime()){ return;} // fechar o mercado...
+        //
+        startStreamings();
+    }, 500);
+    //
+    function saved(){
+        p = {
+            ...p,
+            open: p.close,
+            time: time,
+            high: p.close,
+            low: p.close,
+            volume: 0,
+            close: p.close,
+            value: p.close
+        };
+        time = getInterval({timeout: interval, time});
+        series.push(p);
+        bars.push(p);
+        updateOne(p, true); // update file
+        if (series.length > 5){series.shift();}
+    }
+    //
     function getInterval({timeout, time}){
         const intervalByMin = interval * 1000;
         const startTime = new Date(Math.floor(time / intervalByMin) * intervalByMin);
@@ -131,14 +155,14 @@ function IndexAutoTradings(candles,datas = [], time_close){
     }
     return {bars, series};
 }
-/*
+
 paresIndex.forEach(async (ls) =>{
     if(fs.existsSync(ls.path+ls._symbol+'.bson') !== true){
         InitIndex(ls);
-        console.log('\n**** Writing new datas ****');
-    }else{ console.log('\n**** Just writted... ****')}
+        console.log('\n********');
+    }else{ console.log('\n****... ****')}
 });
-*/
+
 //
 module.exports = {
     IndexAutoTradings,
