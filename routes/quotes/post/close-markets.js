@@ -13,7 +13,6 @@ function checkTime() {
         return true;
     }
     // Para os outros horários (segunda a sexta), retorna false
-    console.log(now)
     return false;
 }
 // Exemplo de uso
