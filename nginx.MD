@@ -67,20 +67,6 @@ certificate: This certificate expires on 2025-04-21.
 sudo systemctl restart nginx
 sudo nginx -t
 
-server {
-
-    location / {
-        root    /var/www/html
-    }
-}
-
-
-
-
-
-
-
-
 
 ``
 ### Crie um link simbólico para ativar a configuração:
