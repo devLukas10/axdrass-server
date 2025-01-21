@@ -11,22 +11,22 @@ Copiar código
 // open folder to create a new config website
 //  sudo nano /etc/nginx/sites-available/api.axdrass.pro
 // link to enabled
-// sudo ln -s /etc/nginx/sites-available/api.axdrass.pro /etc/nginx/sites-enabled/
+// sudo ln -s /etc/nginx/sites-available/axdrass.pro /etc/nginx/sites-enabled/
 // for api
 server {
     listen 80;
-    server_name api.axdrass.pro www.api.axdrass.pro;
+    server_name axdrass.pro www.axdrass.pro;
 
     location / {
-        proxy_pass http://127.0.0.1:7075/;
+        proxy_pass http://127.0.0.1:8080/;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
-// sudo ln -s /etc/nginx/sites-available/streaming.axdrass.pro /etc/nginx/sites-enabled/
-// sudo nano /etc/nginx/sites-available/streaming.axdrass.pro
+// sudo ln -s /etc/nginx/sites-available/stockes.axdrass.pro /etc/nginx/sites-enabled/
+// sudo nano /etc/nginx/sites-available/stockes.axdrass.pro
 server {
     listen 80;
     server_name streaming.axdrass.pro www.streaming.axdrass.pro;
@@ -62,11 +62,14 @@ certificate: This certificate expires on 2025-04-21.
 //
 /etc/letsencrypt/live/stockes.axdrass.pro/fullchain.pem
 /etc/letsencrypt/live/stockes.axdrass.pro/privkey.pem
-
+//
+/etc/letsencrypt/live/axdrass.pro/fullchain.pem
+/etc/letsencrypt/live/axdrass.pro/privkey.pem
 //
 sudo systemctl restart nginx
 sudo nginx -t
 
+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
 
 ``
 ### Crie um link simbólico para ativar a configuração:
