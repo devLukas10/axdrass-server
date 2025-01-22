@@ -1,3 +1,4 @@
+const { App } = require('../../../config/express.config');
 function checkTime() {
     const now = new Date();
     const hour = now.getHours(); // Obtém a hora atual (0-23)
@@ -8,8 +9,14 @@ function checkTime() {
     if (day === 0 || day === 5) {
         return true;
     }
+
+    // Verifica se está entre 22h00 e 22h05
+    if (hour === 22 && minute >= 0 && minute <= 5) {
+        return true;
+    }
+
     // Verifica se está entre 00h00 e 06h00
-    if (hour >= 0 && hour < 4) {
+    if (hour >= 0 && hour < 1) {
         return true;
     }
     // Para os outros horários (segunda a sexta), retorna false

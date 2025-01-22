@@ -9,7 +9,7 @@ Copiar código
 ### File configs
 ``json
 // open folder to create a new config website
-//  sudo nano /etc/nginx/sites-available/api.axdrass.pro
+//  sudo nano /etc/nginx/sites-available/axdrass.pro
 // link to enabled
 // sudo ln -s /etc/nginx/sites-available/axdrass.pro /etc/nginx/sites-enabled/
 // for api
@@ -26,7 +26,7 @@ server {
     }
 }
 // sudo ln -s /etc/nginx/sites-available/stockes.axdrass.pro /etc/nginx/sites-enabled/
-// sudo nano /etc/nginx/sites-available/stockes.axdrass.pro
+// sudo nano /etc/nginx/sites-available/streaming.axdrass.pro
 server {
     listen 80;
     server_name streaming.axdrass.pro www.streaming.axdrass.pro;

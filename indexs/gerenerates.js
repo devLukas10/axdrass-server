@@ -155,14 +155,12 @@ function IndexAutoTradings(candles,datas = [], time_close){
     }
     return {bars, series};
 }
-
 paresIndex.forEach(async (ls) =>{
     if(fs.existsSync(ls.path+ls._symbol+'.bson') !== true){
         InitIndex(ls);
         console.log('\n********');
     }else{ console.log('\n****... ****')}
 });
-
 //
 module.exports = {
     IndexAutoTradings,

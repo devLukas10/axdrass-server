@@ -1,4 +1,4 @@
-const {App, wss2} = require('../../../config/express.config');
+const {wss2} = require('../../../config/express.config');
 const url = require('url');
 const getStockStreaming = require('../scripts/get-stock-streaming'); // getStockStreaming
 const {
@@ -11,7 +11,6 @@ const checkTime = require('../post/close-markets');
 
 wss2.on('connection', (wss, req) => {
     const params = url.parse(req.url, true).query //
-    
     //
     StreamingsTradesAccounts(wss, params);
     //
@@ -44,8 +43,4 @@ wss2.on('connection', (wss, req) => {
         }
     }
     //
-
-
-
-
 });
