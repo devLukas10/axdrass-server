@@ -40,13 +40,13 @@ server {
     }
 }
 // for stocks sudo ln -s /etc/nginx/sites-available/hub.axdrass.pro /etc/nginx/sites-enabled/
-// sudo nano /etc/nginx/sites-available/axdrass.pro
+// sudo nano /etc/nginx/sites-available/hub.axdrass.pro
 server {
     listen 80;
     server_name hub.axdrass.pro www.hub.axdrass.pro;
 
     location / {
-        proxy_pass http://127.0.0.1:8080/aouth/login;
+        proxy_pass http://127.0.0.1:8085/;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
