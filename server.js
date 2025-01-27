@@ -14,14 +14,6 @@ require('./routes/quotes/wss/ws-send-streaming'); // ws-send-streaming
 require('./routes/quotes/wss/ws-send-datas-to-client'); // ws-send-datas-to-client
 
 /*
-
-//
-
-
-
-//
-
-
 setInterval(() => {
     const memoryUsage = process.memoryUsage();
     console.clear()

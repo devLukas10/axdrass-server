@@ -53,7 +53,7 @@ const readFileSafe = (dir, filename, symbol) => {
         const backupPath = path.join(dir, backFile + symbol +'.txt');
         let file = fs.readFileSync(backupPath);
         let data = JSON.parse(file);
-        fs.writeFileSync(backupPath, JSON.stringify(data.slice(-1), 2));
+        fs.writeFileSync(filename, JSON.stringify(data.slice(-1), 2));
         return [data[data.length - 1]];
     }
 };

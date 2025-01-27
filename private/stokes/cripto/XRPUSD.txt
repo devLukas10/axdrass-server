@@ -1,1 +1,0 @@
-[{"s":"XRPUSD","n":"Ripple vs Dólar","time":1737988680000,"open":-0.11000000000000029,"high":-0.11000000000000029,"low":-0.11000000000000029,"close":-0.11000000000000029,"volume":0,"pip":0.001,"value":0.5,"type":"cripto-otc","r":0.001,"f":4,"c":0.0001,"v":900,"path":"./private/stokes/cripto/"}]

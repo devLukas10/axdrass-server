@@ -1,12 +1,12 @@
 const paresIndex =[
 // =========================================================================== cripto ================================================================================================================
- 
+ /*
 { "_symbol": "BTCUSD", "_n": "Bitcoin vs Dólar", "_p": 100000.50, "_type": "cripto-otc", "_r": 0.01, "_v": 850, "_pip": 0.5, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/cripto/'},
   { "_symbol": "ETHUSD", "_n": "Ethereum vs Dólar", "_p": 2000.75, "_type": "cripto-otc", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/cripto/'},
   { "_symbol": "LTCUSD", "_n": "Litecoin vs Dólar", "_p": 150.20, "_type": "cripto-otc", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/cripto/'},
   { "_symbol": "BNBUSD", "_n": "Binace vs Dólar", "_p": 600.52, "_type": "cripto-otc", "_r": 0.001, "_v": 900, "_pip": 0.001, "_f": 4, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/cripto/'},
   { "_symbol": "TRXUSD", "_n": "Trx vs Dólar", "_p": 0.70, "_type": "cripto-otc", "_r": 0.001, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/cripto/'},
-  /* { "_symbol": "XRPUSD", "_n": "Ripple vs Dólar", "_p": 0.50, "_type": "cripto-otc", "_r": 0.001, "_v": 900, "_pip": 0.001, "_f": 4, "_c": 0.0001, "_t": new Date().getTime(), path: './private/stokes/cripto/'},
+   { "_symbol": "XRPUSD", "_n": "Ripple vs Dólar", "_p": 0.50, "_type": "cripto-otc", "_r": 0.001, "_v": 900, "_pip": 0.001, "_f": 4, "_c": 0.0001, "_t": new Date().getTime(), path: './private/stokes/cripto/'},
   { "_symbol": "AVAXUSD", "_n": "Avalanche vs Dólar", "_p": 18.00, "_type": "cripto-otc", "_r": 0.005, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/cripto/'},
   */
   // ===================================================================== comms ======================================================================================================================
