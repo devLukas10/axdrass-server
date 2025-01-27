@@ -1,3 +1,4 @@
+/*
 require('./routes/clients/message-options'); // message-options
 require('./routes/clients/authenticate-clients') // authenticate-clients
 require('./routes/clients/trade-accounts'); // trade-accounts
@@ -12,7 +13,7 @@ require('./routes/quotes/post/render-data-to-client');
 //
 const {server, App} = require('./config/express.config');
 App.get('/', (req, res) => res.send('server is running...'))
-/*
+
 setInterval(() => {
     const memoryUsage = process.memoryUsage();
     console.clear()

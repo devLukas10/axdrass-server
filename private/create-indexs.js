@@ -5,14 +5,14 @@ const backFile = "BACKUP";
 // Função para escrever dados BSON em um arquivo usando streams
 function create(dirname, filename, data) {
     const dirPath = path.resolve(dirname);
-    const filePath = path.join(dirPath, `${filename}.bson`);
-    const backupPath = path.join(dirPath, backFile + filename +'.bson');
+    const filePath = path.join(dirPath, `${filename}.txt`);
+    const backupPath = path.join(dirPath, backFile + filename +'.txt');
     fs.mkdirSync(dirPath, { recursive: true });
     try {
-        const jsonData = BSON.serialize({datas: data.slice(-1)});  // Formatar dados em JSON
-        const jsonBackup = BSON.serialize({datas: data});
-        fs.writeFileSync(filePath, jsonData);  // Escrever no arquivo de forma síncrona
-        fs.writeFileSync(backupPath, jsonBackup);  // Escrever no arquivo de forma síncrona backup
+        //const jsonData = BSON.serialize({datas: data.slice(-1)});  // Formatar dados em JSON
+        //const jsonBackup = BSON.serialize({datas: data});
+        fs.writeFileSync(filePath, JSON.stringify(jsonData, 2));  // Escrever no arquivo de forma síncrona
+        fs.writeFileSync(backupPath, JSON.stringify(jsonBackup, 2));  // Escrever no arquivo de forma síncrona backup
     } catch (err) {
         console.error('Erro ao salvar arquivo:', err);
     }
