@@ -9,10 +9,8 @@ function create(dirname, filename, data) {
     const backupPath = path.join(dirPath, backFile + filename +'.txt');
     fs.mkdirSync(dirPath, { recursive: true });
     try {
-        //const jsonData = BSON.serialize({datas: data.slice(-1)});  // Formatar dados em JSON
-        //const jsonBackup = BSON.serialize({datas: data});
-        fs.writeFileSync(filePath, JSON.stringify(jsonData, 2));  // Escrever no arquivo de forma síncrona
-        fs.writeFileSync(backupPath, JSON.stringify(jsonBackup, 2));  // Escrever no arquivo de forma síncrona backup
+        fs.writeFileSync(filePath, JSON.stringify(data.slice(-1), 2));  // Escrever no arquivo de forma síncrona
+        fs.writeFileSync(backupPath, JSON.stringify(data, 2));  // Escrever no arquivo de forma síncrona backup
     } catch (err) {
         console.error('Erro ao salvar arquivo:', err);
     }
@@ -20,11 +18,11 @@ function create(dirname, filename, data) {
 // function read all datas
 function findAll(path, filename){
     try{
-        const backupPath = fs.readFileSync(path + backFile + filename +'.bson');
-        const backupdatas =  BSON.deserialize(backupPath);
-        const streamingPath = fs.readFileSync(path + filename +'.bson');
-        const streamingDatas = BSON.deserialize(streamingPath);
-        const series = [...backupdatas.datas, ...streamingDatas.datas];
+        const backupPath = fs.readFileSync(path + backFile + filename +'.txt');
+        const streamingPath = fs.readFileSync(path + filename +'.txt');
+        const backup = JSON.parse(backupPath);
+        const file = JSON.parse(streamingPath);
+        const series = [...backup, ...file];
         return series;
         
     }
@@ -32,29 +30,39 @@ function findAll(path, filename){
 }
 // finde one
 function findOne(dir, filename){
-    const file = fs.readFileSync(dir +'/'+ filename+'.bson');
-    const result = BSON.deserialize(file);
-    const datas = result.datas ;
-    return [datas[datas.length - 1]];
+    try{
+        const file = fs.readFileSync(dir + filename + '.txt');
+        const data = JSON.parse(file) 
+        return [data[data.length - 1]];
+    }
+    catch (err){
+        const backupPath = path.join(dir, backFile + filename +'.txt');
+        let file = fs.readFileSync(backupPath);
+        let data = JSON.parse(file);
+        return [data[data.length - 1]];
+    }
+    
 }
-//
 // Função para ler o arquivo de forma segura
-const readFileSafe = (filename) => {
+const readFileSafe = (dir, filename, symbol) => {
     try {
         const data = fs.readFileSync(filename);
-        const file = BSON.deserialize(data)
-        return file.datas;  // Tenta fazer o parse do conteúdo JSON
-    } catch (err) {
-        console.error('Erro ao ler ou parsear o arquivo:', err);
-        return [];  // Retorna um array vazio em caso de erro
+        const file = JSON.parse(data);
+        return file;  // Tenta fazer o parse do conteúdo JSON
+    } catch {
+        const backupPath = path.join(dir, backFile + symbol +'.txt');
+        let file = fs.readFileSync(backupPath);
+        let data = JSON.parse(file);
+        fs.writeFileSync(backupPath, JSON.stringify(data.slice(-1), 2));
+        return [data[data.length - 1]];
     }
 };
 //
 // Função para atualizar os dados
 function updateOne(data, is = false) {
-    const filename = path.join(data.path, data.s + '.bson');
+    const filename = path.join(data.path, data.s + '.txt');
     // Ler o arquivo de forma segura
-    let series = readFileSafe(filename);
+    let series = readFileSafe(data.path, filename, data.s);
     let size = series.length - 1;
     // update array
     if (is === false){
@@ -64,12 +72,12 @@ function updateOne(data, is = false) {
             close: data.close,
             volume: data.volume,
         }
-        const jsonData = BSON.serialize({datas: series});  // Formatar dados em JSON
+        const jsonData = JSON.stringify(series, 2) // Formatar dados em JSON
         fs.writeFileSync(filename, jsonData);  // Escrever no arquivo de forma síncrona
     }
     else{
         series.push(data);
-        const jsonData = BSON.serialize({datas: series});  // Formatar dados em JSON
+        const jsonData = JSON.stringify(series, 2) // Formatar dados em JSON
         fs.writeFileSync(filename, jsonData);  // Escrever no arquivo de forma síncrona
     }
     // Salvar os dados no arquivo   

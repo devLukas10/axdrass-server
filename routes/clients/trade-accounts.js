@@ -40,6 +40,8 @@ App.post('/api/v3/ino-markets/get/accounts', async (req, res)=>{
         const historys = tradeHistory.filter(ls => ls._is === 'withdraws');
         const trades = tradeHistory.filter(ls => ls._is === 'trades');
         const deposit = tradeHistory.filter(ls => ls._is === 'deposit');
+        //const affiliate_account = accountsdb.filter(ls => ls._isAffiliate === true)[0] || {_login: 1234};
+        //const affiliates = accountsdb.filter(ls => ls._reference === affiliate_account._login) || [];
         const accounts = accountsdb.filter(ls => ls._userId === _userId) || [];
         const accountManages = [];
         const account =  accounts.filter(ls => ls._login === _login && ls._password === _password)[0] || {};
@@ -52,7 +54,7 @@ App.post('/api/v3/ino-markets/get/accounts', async (req, res)=>{
                 }
             });
         }
-        res.json({accounts, historys, trades, account, transfers, accountManages, deposit});
+        res.json({accounts, historys, trades, account, transfers, accountManages, deposit, affiliates: []});
         return;
     }
     res.json({accounts:[], historys:[], trades:[], account:{}, transfers:[], accountManages:[], deposit: []});

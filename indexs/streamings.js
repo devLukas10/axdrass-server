@@ -9,7 +9,7 @@ var Streamings = {}
 const AssetLists = [];
 const Stocks = [
     {_type: 'pars', _datas: []},
-    {_type: 'cripto', _datas: []},
+    {_type: 'cripto-otc', _datas: []},
     {_type: 'comms', _datas: []},
     {_type: 'indices', _datas: []},
     {_type: 'ações', _datas: []},
@@ -25,6 +25,7 @@ paresIndex.forEach(ls =>{
 });
 paresIndex.forEach(ls =>{
     var stock = Stocks.filter(res => res._type === ls._type)[0];
+    if (!stock){return}
     stock._datas.push({_symbol: ls._symbol, _name: ls._n});
 });
 

@@ -2,7 +2,7 @@ const fs = require('fs');
 const {create, updateOne, updateManySeries} = require('../private/create-indexs');
 const {paresIndex} = require('../data/pares');
 const checkTime = require('../routes/quotes/post/close-markets');
-var day = 22;
+var day = 26;
 var mounth = 0; // last 12 m
 var startDate = Date.UTC(2025, mounth, day, 0, 0, 0, 0) ; // hora de início
 var endDate = Date.now();
@@ -64,7 +64,7 @@ function IndexAutoTradings(candles,datas = [], time_close){
     const bars = []
     var series = datas;
     const interval = 60; // 1M
-    const saveInterval = 60 * 1 * 30; // 5M
+    const saveInterval = 60 * 5; // 5M
     var start_time = new Date().getTime() + 5 * 1000;  // 5s
     let time = getInterval({timeout: interval, time:last.time});    // 1M
     let savedatatimes = getInterval({timeout: saveInterval, time: last.time});  // 5H
@@ -156,7 +156,7 @@ function IndexAutoTradings(candles,datas = [], time_close){
     return {bars, series};
 }
 paresIndex.forEach(async (ls) =>{
-    if(fs.existsSync(ls.path+ls._symbol+'.bson') !== true){
+    if(fs.existsSync(ls.path+ls._symbol+'.txt') !== true){
         InitIndex(ls);
         console.log('\n********');
     }else{ console.log('\n****... ****')}
