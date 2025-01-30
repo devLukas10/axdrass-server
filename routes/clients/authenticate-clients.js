@@ -2,7 +2,6 @@ const {App} = require('../../config/express.config');
 const {
 findUsersAccountBy,
 createUserAccounts,
-createTradeAccounts,
 updateUserAccounts,
 } = require('../../private/db-config-models');
 //
@@ -52,20 +51,10 @@ App.post('/api/v3/ino-markets/auth/users/emails', async (req, res)=>{
 // cheacking and create users account
 App.post('/api/v3/ino-markets/auth/users/create/accounts', async (req, res)=>{
     const datas = req.body;
-    if (datas._reference){
-        let account = {
-            _userid: datas._userid,
-            _firstname: datas._firstname,
-            _email: datas._email,
-            _reference: datas._reference,
-        }
-        createTradeAccounts(account);
-    }
     var response = createUserAccounts(datas);
     if (response){
         res.json('sucess');
     }else{res.json('err');}
-
 });
 // authenticate user for login
 App.post('/api/v3/ino-markets/auth/users/login/accounts', async (req, res)=>{

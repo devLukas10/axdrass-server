@@ -26,7 +26,7 @@ server {
     }
 }
 // sudo ln -s /etc/nginx/sites-available/stockes.axdrass.pro /etc/nginx/sites-enabled/
-// sudo nano /etc/nginx/sites-available/streaming.axdrass.pro
+// sudo nano /etc/nginx/sites-available/hub.axdrass.pro
 server {
     listen 80;
     server_name streaming.axdrass.pro www.streaming.axdrass.pro;
@@ -70,7 +70,7 @@ sudo systemctl restart nginx
 sudo nginx -t
 
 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
-
+ssh -i "demo-paris-ec2.pem" root@ec2-51-44-96-116.eu-west-3.compute.amazonaws.com
 ``
 ### Crie um link simbólico para ativar a configuração:
 

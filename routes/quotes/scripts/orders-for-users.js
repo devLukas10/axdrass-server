@@ -3,9 +3,6 @@ findAllTradesAccounts,
 findAllOrdersBy,
 createTradeHistory,
 updateTradeAccount,
-createNewOrders,
-updateOrderBy,
-removeOrderBy,
 } = require('../../../private/db-config-models');
 const {getTakeProfitBuy, getTakeProfitSell,GetMargins} = require('../../../config/trade-options');
 const checkTime = require('./../post/close-markets');
