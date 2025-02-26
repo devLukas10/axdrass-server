@@ -3,6 +3,9 @@ findAllTradesAccounts,
 findAllOrdersBy,
 createTradeHistory,
 updateTradeAccount,
+createNewOrders,
+removeOrderBy,
+updateOrderBy,
 } = require('../../../private/db-config-models');
 const {getTakeProfitBuy, getTakeProfitSell,GetMargins} = require('../../../config/trade-options');
 const checkTime = require('./../post/close-markets');
@@ -10,7 +13,6 @@ const checkTime = require('./../post/close-markets');
 const IndexsDb = require('../../../private/create-indexs');
 const {paresIndex} = require('../../../data/pares');
 const {Streamings} = require('../../../indexs/streamings');
-var emailsend = [{_login: 123}];
 //
 function createOrdesForUsers (wss, datas, order) {
 const {login, password, userid} = datas

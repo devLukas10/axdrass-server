@@ -7,6 +7,8 @@ updateTradeAccount,
 createTradeHistory,
 findAllTradeHistoryBy,
 findAllUsersAccount,
+removeTradeAccountBy,
+removeUsersAccountBy,
 } = require('../../private/db-config-models');
 
 
@@ -30,7 +32,18 @@ App.post('/api/v3/admin/search/users/trdade/accounts', (req, res)=>{
     if (!account){return res.json(false)}
     return res.json({account, historys})
 });
-
+// new params 
+App.post('/api/v3/admin/delete/trade/account/by', async (req, res)=>{
+    const data = req.body;
+    let resu = removeTradeAccountBy(data);
+    res.json(resu)
+});
+// new params 
+App.post('/api/v3/admin/delete/users/account/by', async (req, res)=>{
+    const data = req.body;
+    let resu = removeUsersAccountBy(data);
+    res.json(resu)
+});
 // ==========================================================
 //
 App.post('/api/v3/admin/create/deposit/by/users', (req, res)=>{
@@ -38,11 +51,11 @@ App.post('/api/v3/admin/create/deposit/by/users', (req, res)=>{
     const users = findUsersAccountBy(account._userId);
     const accounts = findAllTradesAccounts();
     var responce = updateTradeAccount(account);
+    const {_ref_login, _ref_id} = users._reference;
     createTradeHistory(datas);
-    if (users._reference){
-        const {_ref_login, _ref_id} = users._reference;
+    if (_ref_login){
         let refaccount = accounts.filter(ls => ls._login === _ref_login)[0];
-        let rate = parseFloat(datas._amount) * 0.04;
+        let rate = parseFloat(datas._amount) * 0.004;
         let history = datas;
         let upd = refaccount;
         upd = {...upd, _balance: parseFloat(upd._balance) + rate}

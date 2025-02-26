@@ -14,7 +14,6 @@ App.post('/api/v3/admin/send/notifications', (req, res)=>{
     const datas = req.body;
     let newDatas =  datas;
     const accountsdb = findAllUsersAccount();
-    const notices = []
     for (let x = 0; x < accountsdb.length; x++){
         let userid = accountsdb[x]._userid
         newDatas = {...newDatas, _userid: userid};

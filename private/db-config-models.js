@@ -38,13 +38,6 @@ function findAll2(dir, filename){
         return data.datas;
     } catch (err){ return [] }
 }
-// finde one
-function findOne(dir, filename){
-    const file = fs.readFileSync(dir +'/'+ filename+'.bson');
-    const result = BSON.deserialize(file);
-    const datas = result.datas ;
-    return [datas[datas.length - 1]];
-}
 // Função para ler o arquivo de forma segura
 const readFileSafe = (filename) => {
     try {
@@ -56,23 +49,7 @@ const readFileSafe = (filename) => {
         return [];  // Retorna um array vazio em caso de erro
     }
 };
-// Função para atualizar os dados
-function updateOne(data, is = false) {
-    const filename = path.join(data.path, data.s + '.bson');
-    const id = data.s;
-    // Ler o arquivo de forma segura
-    let series = readFileSafe(filename);
-    let size = series.length - 1;
-    // update array
-    if (is === false){
-        console.log(series);
-    }
-    else{
-        series.push(data);
-        create(data.path, id, series);
-    }
-    // Salvar os dados no arquivo   
-}
+
 /* 
 *   
 */
@@ -111,6 +88,7 @@ function findUsersAccountBy(args) {
         return false;
     }
 }
+//
 function updateUserAccounts(datas){
     if (fs.existsSync(usereDir + usersFilename +'.bson')){
         const res = findAll2(usereDir, usersFilename);
@@ -118,6 +96,18 @@ function updateUserAccounts(datas){
         create(usereDir, usersFilename, upd);
         return true;
     }else{ return false; }
+}
+// new 
+function removeUsersAccountBy(data){
+    try{
+        let res = readFileSafe(usereDir + usersFilename + '.bson');;
+        let upd = res.filter(ls => ls._userid !== data._userid);
+        create(usereDir, usersFilename, upd);
+        return 'sucess';
+    }
+    catch{
+        return 'err'
+    }
 }
 /* ===================================== for accounts trades ============================== */
 // for accounts trades
@@ -158,6 +148,19 @@ function updateTradeAccount(datas) {
     }
     return [];
 }
+// new 
+function removeTradeAccountBy(data){
+    try{
+        let res = findAll2(tradeDir, tradeFilename).datas;
+        let upd = res.filter(ls => ls._login !== data._login);
+        create(tradeDir, tradeFilename, {datas: upd});
+        return 'sucess';
+    }
+    catch{
+        return 'err'
+    }
+}
+/* ===================================== for accounts trades historyBy ============================== */
 function findAllTradeHistoryBy(_login){
     const filename = 'trade-history-of-'+ _login +'.db';
     if(fs.existsSync(tradeDir + filename +'.bson')){
@@ -367,6 +370,8 @@ module.exports = {
     createTradeAccounts,
     createTradeHistory,
     findAllTradesAccounts,
+    removeTradeAccountBy,
+    //
     findAllTradeHistoryBy,
     updateTradeAccount,
     updateTradeHistory,
@@ -387,6 +392,7 @@ module.exports = {
     findUsersAccountBy,
     createUserAccounts,
     updateUserAccounts,
+    removeUsersAccountBy,
     // for notifications
     createNotifications,
     findAllNotificationsBy,
