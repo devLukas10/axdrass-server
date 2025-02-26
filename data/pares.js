@@ -15,25 +15,24 @@ const paresIndex =[
 { "_symbol": "OIL", "_n": "Oil", "_p": 380.00, "_type": "comms", "_r": 0.01, "_v": 900, "_pip": 0.1, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/comms/', src:'/stock-icons/oil.png' },
 
 // ===================================================================== Pares ======================================================================================================================
-{ "_symbol": "EURUSD", "_n": "EURO/USD", "_p": 1.21, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "GBPUSD", "_n": "GBP/USD", "_p":  1.91, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "EURUSD", "_n": "EURO/USD", "_p": 1.21, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "GBPUSD", "_n": "GBP/USD", "_p":  1.91, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
 { "_symbol": "USDJPY", "_n": "USD/JPY", "_p":  115.21, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
 { "_symbol": "USDTRY", "_n": "USD/TRY", "_p": 135.10, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "USDCAD", "_n": "USD/CAD", "_p": 1.50, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "GBPJPY", "_n": "GBP/JPY", "_p": 135.20, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "GBPEUR", "_n": "GBP/EURO", "_p": 0.55, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "AUDJPY", "_n": "AUD/JPY", "_p": 52.21, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.005, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "AUDUSD", "_n": "AUD/USD", "_p": 2.54, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "USDBRL", "_n": "USD/BRL", "_p": 6.40, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "GBPCHF", "_n": "GBP/CHF", "_p": 15.21, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
-{ "_symbol": "USDCHF", "_n": "USD/CHD", "_p": 5.25, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.001, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "USDCAD", "_n": "USD/CAD", "_p": 1.50, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "GBPJPY", "_n": "GBP/JPY", "_p": 156.20, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "GBPEUR", "_n": "GBP/EURO", "_p": 5.55, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "AUDJPY", "_n": "AUD/JPY", "_p": 52.21, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "AUDUSD", "_n": "AUD/USD", "_p": 2.54, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "USDBRL", "_n": "USD/BRL", "_p": 6.40, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "GBPCHF", "_n": "GBP/CHF", "_p": 15.21, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
+{ "_symbol": "USDCHF", "_n": "USD/CHD", "_p": 5.25, "_type": "pars", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.01, "_t": new Date().getTime(), path: './private/stokes/pars/', src:'/stock-icons/brent.png' },
 
 // =============================================================================== ações ============================================================================================================
 { "_symbol": "SNGLm", "_n": "Sonangol", "_p": 450.00, "_type": "ações", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.001, "_t": new Date().getTime(), path: './private/stokes/acoes/', src:'/stock-icons/sonagol.png' },
 { "_symbol": "UTELm", "_n": "Unitel", "_p": 230.00, "_type": "ações", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.001, "_t": new Date().getTime(), path: './private/stokes/acoes/', src:'/stock-icons/unitel.png' },
 { "_symbol": "MVCm", "_n": "Movicel", "_p": 150.00, "_type": "ações", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.001, "_t": new Date().getTime(), path: './private/stokes/acoes/', src:'/stock-icons/movicel.png' },
 { "_symbol": "OMTm", "_n": "Omatapalo", "_p": 230.05, "_type": "ações", "_r": 0.01, "_v": 900, "_pip": 0.01, "_f": 2, "_c": 0.001, "_t": new Date().getTime(), path: './private/stokes/acoes/', src:'/stock-icons/omatapolo.png' },
-{ "_symbol": "BAIm", "_n": "Bai indexs", "_p": 130.05, "_type": "ações", "_r": 0.01, "_v": 900, "_pip": 0.03, "_f": 2, "_c": 0.001, "_t": new Date().getTime(), path: './private/stokes/acoes/', src:'/stock-icons/omatapolo.png' },
 
 
 ]
