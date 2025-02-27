@@ -1,0 +1,35 @@
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    '' close;
+}
+
+upstream webserver {
+  server 127.0.0.1:8600;
+}
+
+server {
+  # Listen on 80 and 443
+  listen 0.0.0.0:443 ssl;
+  listen 0.0.0.0:80;
+  server_name streaming.axdrass.pro www.streaming.axdrass.pro;
+  # Self-signed certificate.
+  ssl_certificate /etc/letsencrypt/live/stockes.axdrass.pro/fullchain.pem;  # Certificado SSL
+  ssl_certificate_key /etc/letsencrypt/live/stockes.axdrass.pro/privkey.pem;  # Chave do certificado
+
+  # Redirect all non-SSL traffic to SSL.
+  if ($ssl_protocol = "") {
+    rewrite ^ https://$host$request_uri? permanent;
+  }
+
+  location ~ ^/(?<section>.*) {
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-Ip $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-NginX-Proxy true;
+    proxy_redirect off;
+    proxy_pass http://webserver/$section?$query_string;
+  }
+}
