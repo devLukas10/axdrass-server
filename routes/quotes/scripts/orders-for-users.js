@@ -90,7 +90,7 @@ function startOrdersStreamings(wss, orders = [], accounts, startIntrval, startIn
             const streamings = Streamings[_assetName].bars;
             const streaming = streamings[streamings.length - 1];
             const close = streaming.close;
-            const myorder = orders.filter(ls => ls._transId === _transId && ls._assetName === _assetName)[0];
+            var myorder = orders.filter(ls => ls._transId === _transId && ls._assetName === _assetName)[0];
             // start streamings
             if(streaming){
                 if (_isOn === 'on'){
@@ -114,7 +114,6 @@ function startOrdersStreamings(wss, orders = [], accounts, startIntrval, startIn
                     }
                 }
                 if (_isOn === 'off' && parseFloat(_orderOpenPrice).toFixed(2) ===  parseFloat(close).toFixed(2)){
-                    const myOrder = datasOrders.filter(ls => ls._transId === _transId && ls._assetName === _assetName)[0];
                     myorder._isOn = 'on';
                     myOrder._isOn = 'on';
                     updateOrderBy(myOrder); // update orders
