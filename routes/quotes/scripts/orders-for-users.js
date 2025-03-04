@@ -115,8 +115,8 @@ function startOrdersStreamings(wss, orders = [], accounts, startIntrval, startIn
                 }
                 if (_isOn === 'off' && parseFloat(_orderOpenPrice).toFixed(2) ===  parseFloat(close).toFixed(2)){
                     myorder._isOn = 'on';
-                    myOrder._isOn = 'on';
-                    updateOrderBy(myOrder); // update orders
+                    myorder._isOn = 'on';
+                    updateOrderBy(myorder); // update orders
                     if (accounts._accountIs === "Real"){ setTrades({order: myorder}); }
                 }else{  myorder._price = close;}
             }
