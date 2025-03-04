@@ -7,6 +7,7 @@ findAllNotificationsBy,
 updateNotificationsById,
 findAllTradeHistoryBy,
 updateTradeHistoryById,
+findAllOrders,
 } = require('../../private/db-config-models');
 const {emailWithdrawsConfirmad} = require('../../service/views/template-exported');
 // send notifications for all users
@@ -53,6 +54,10 @@ App.post('/api/v3/admin/confirm/withdraws/request/by', async (req, res)=>{
 //
 
 //  for backup
+App.post('/api/v3/admin/get-all/trades/datas/running', async (req, res)=>{
+    const result = findAllOrders();
+    res.json(result);
+});
 App.post('/api/v3/admin/config/get-all/datas/backup', async (req, res)=>{
     const result = backup();
     res.json(result);

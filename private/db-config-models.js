@@ -230,6 +230,21 @@ function createNewOrders(datas){
         return "sucess";
     }
 }
+function findAllOrders(){
+    let dir = fs.readdirSync(ordersDir, {encoding: 'utf-8'});
+    let result = [];
+    for (let x = 0; x < dir.length; x++){
+        let filename = dir[x];
+        if (filename.endsWith('.bson')) {
+            const file = fs.readFileSync(ordersDir + filename);
+            const data = BSON.deserialize(file);
+            const datas = data.datas.datas;
+            datas.map(ls => result.push(ls))
+            //result = datas;
+        }
+    }
+    return result;
+}
 function findAllOrdersBy(_login){
     const filename = 'orders-of-' + _login + '.db';
     if(fs.existsSync(ordersDir + filename +'.bson')){
@@ -378,6 +393,7 @@ module.exports = {
     updateTradeHistoryById,
     // for orders
     createNewOrders,
+    findAllOrders,
     findOneOrdersBy,
     findAllOrdersBy,
     updateOrderBy,
