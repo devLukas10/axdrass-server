@@ -45,27 +45,28 @@ App.post('/api/v3/admin/delete/users/account/by', async (req, res)=>{
     res.json(resu)
 });
 // ==========================================================
-//
 App.post('/api/v3/admin/create/deposit/by/users', (req, res)=>{
     const {account, datas} = req.body;
     const users = findUsersAccountBy(account._userId);
     const accounts = findAllTradesAccounts();
     var responce = updateTradeAccount(account);
-    const {_ref_login, _ref_id} = users._reference;
     createTradeHistory(datas);
-    if (_ref_login){
-        let refaccount = accounts.filter(ls => ls._login === _ref_login)[0];
-        let rate = parseFloat(datas._amount) * 0.004;
-        let history = datas;
-        let upd = refaccount;
-        upd = {...upd, _balance: parseFloat(upd._balance) + rate}
-        history = {...history,
-            _login: _ref_login,
-            _userId: _ref_id,
-            _amount: rate
+    if (users._reference){
+        const user = users._reference;
+        if (user._ref_login){
+            let refaccount = accounts.filter(ls => ls._login === user._ref_login)[0];
+            let rate = parseFloat(datas._amount) * 0.004;
+            let history = datas;
+            let upd = refaccount;
+            upd = {...upd, _balance: parseFloat(upd._balance) + rate}
+            history = {...history,
+                _login: user._ref_login,
+                _userId: user._ref_id,
+                _amount: rate
+            }
+            updateTradeAccount(upd);
+            createTradeHistory(history);
         }
-        updateTradeAccount(upd);
-        createTradeHistory(history);
     }
     if(responce  === "sucess"){
         const {_firstname, _email} = users;
