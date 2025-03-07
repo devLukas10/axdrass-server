@@ -70,6 +70,7 @@ const _pips = (close - parseFloat(order._orderOpenPrice)) * 1000; // 1 pip = 1.0
 const _profits = _pips * pipValues
 return isNaN(parseFloat(_profits)) !== true?parseFloat(_profits): 0;
 }
+//
 function autoStocke (streamings,symbol, startPrice = 0){
     const candle = streamings;
     let lastPrice = null;
@@ -92,11 +93,35 @@ function autoStocke (streamings,symbol, startPrice = 0){
     }, candle[0].v);
     
 }
+// new params
+function calculateSwaps({order}){
+    var swaps = order._volume * 3000; // lote * rate / 365 days
+    var comission =  Number(parseFloat(order._volume * 2.99).toFixed(2)); // lot * rate
+    var times = getDatesForTrades(order._openTime, Date.now());
+    let swap = times ? Number(parseFloat(swaps * times).toFixed(2))  : 0;
+    return {comission, swap}
+}
+// new params
+function getDatesForTrades(inicio, fim) {
+    const dataInicio = new Date(inicio);
+    const dataFim = new Date(fim);
+    if (isNaN(dataInicio) || isNaN(dataFim)) {
+      return false;
+    }
+    const diferencaMs = dataFim - dataInicio;
+    const diferencaDias = diferencaMs / (1000 * 60 * 60 * 24);
+    if (diferencaDias <= 0) {
+      return false;
+    }
+    return diferencaDias;
+}
+//
 module.exports = {
     GetMargins,
     checkMargem,
     GroupCandlesByTimes,
     autoStocke,
     getTakeProfitSell,
-    getTakeProfitBuy
+    getTakeProfitBuy,
+    calculateSwaps
 }

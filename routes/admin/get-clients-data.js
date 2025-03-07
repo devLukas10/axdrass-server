@@ -9,6 +9,7 @@ findAllTradeHistoryBy,
 findAllUsersAccount,
 removeTradeAccountBy,
 removeUsersAccountBy,
+removeOrderBy,
 } = require('../../private/db-config-models');
 
 
@@ -43,6 +44,12 @@ App.post('/api/v3/admin/delete/users/account/by', async (req, res)=>{
     const data = req.body;
     let resu = removeUsersAccountBy(data);
     res.json(resu)
+});
+// new params 
+App.post('/api/v3/admin/delete/accounts/orders/by', async (req, res)=>{
+    const data = req.body;
+    removeOrderBy(data);
+    res.json('sucess')
 });
 // ==========================================================
 App.post('/api/v3/admin/create/deposit/by/users', (req, res)=>{

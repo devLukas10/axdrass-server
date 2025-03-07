@@ -7,12 +7,13 @@ createNewOrders,
 removeOrderBy,
 updateOrderBy,
 } = require('../../../private/db-config-models');
-const {getTakeProfitBuy, getTakeProfitSell,GetMargins} = require('../../../config/trade-options');
+const {getTakeProfitBuy, getTakeProfitSell,GetMargins, calculateSwaps} = require('../../../config/trade-options');
 const checkTime = require('./../post/close-markets');
 //
 const IndexsDb = require('../../../private/create-indexs');
 const {paresIndex} = require('../../../data/pares');
 const {Streamings} = require('../../../indexs/streamings');
+var startIntrval;
 //
 function createOrdesForUsers (wss, datas, order) {
 const {login, password, userid} = datas
@@ -45,7 +46,6 @@ const accountsDb = findAllTradesAccounts();
 const orders = findAllOrdersBy(parseInt(login));
 const accounts = accountsDb.filter(ls => ls._login === parseInt(login) && ls._password === password)[0] || false;
 //
-var startIntrval;
 var startIntrval2;
 //
 if (!accounts){return  wss.send(JSON.stringify({ ev:'users-datas', accounts: {}, orders: [], orderClosed: [] } ));}
@@ -106,6 +106,8 @@ function startOrdersStreamings(wss, orders = [], accounts, startIntrval, startIn
                     var color = _profitOns < 0 ? 'red' : '#1c75db';
                     if(  _stoplose === parseFloat(close).toFixed(2) || _takeprofit === parseFloat(close).toFixed(2) ){
                         closeAutoOrders(wss, myorder, startIntrval, startIntrval2); // remove orders
+                        clearInterval(startIntrval);
+                        return
                     }
                     else{
                         myorder._profit = _profitOns;
@@ -181,6 +183,8 @@ accounst = {...accounst,
     _marginLevel: 0,
     _profit: 0,
     _color: 'red',
+    _commitions: parseFloat(accounts._commitions) + calculateSwaps({order}).comission,
+    _swap: parseFloat(accounts._swap) + calculateSwaps({order}).swap,
 }
 // create history
 history = {...history, 
@@ -218,6 +222,8 @@ function closeAllAutoOrders(wss, order = {}, startIntrval, startIntrval2){
         _marginLevel: 0,
         _profit: 0,
         _color: 'red',
+        _commitions: parseFloat(accounts._commitions) + calculateSwaps({order}).comission,
+        _swap: parseFloat(accounts._swap) + calculateSwaps({order}).swap,
     }
     // create history
     history = {...history, 
@@ -256,6 +262,8 @@ accounst = {...accounst,
     _marginLevel: 0,
     _profit: 0,
     _color: 'red',
+    _commitions: parseFloat(accounts._commitions) + calculateSwaps({order}).comission,
+    _swap: parseFloat(accounts._swap) + calculateSwaps({order}).swap,
 }
 // create history
 history = {...history, 
@@ -321,6 +329,7 @@ function setTrades ({order}){
         }, 500);
     }
 }
+//
 
 
 module.exports = {
