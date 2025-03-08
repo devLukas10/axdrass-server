@@ -89,10 +89,10 @@ function startOrdersStreamings(wss, orders = [], accounts, startIntrval, startIn
             const series = IndexsDb.findOne(items.path, _assetName);
             const streamings = Streamings[_assetName].bars;
             const streaming = streamings[streamings.length - 1];
-            const close = streaming.close;
             var myorder = orders.filter(ls => ls._transId === _transId && ls._assetName === _assetName)[0];
             // start streamings
             if(streaming){
+                const close = streaming.close;
                 if (_isOn === 'on'){
                     let _stoplose = !isNaN(parseFloat(_stopLose)) ? parseFloat(_stopLose).toFixed(2) : '---';
                     let _takeprofit = !isNaN(parseFloat(_takeProfit))  ? parseFloat(_takeProfit).toFixed(2) : '---';

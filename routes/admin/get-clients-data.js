@@ -11,7 +11,7 @@ removeTradeAccountBy,
 removeUsersAccountBy,
 removeOrderBy,
 } = require('../../private/db-config-models');
-
+const {calculateSwaps} = require('../../config/trade-options');
 
 
 //
@@ -47,9 +47,38 @@ App.post('/api/v3/admin/delete/users/account/by', async (req, res)=>{
 });
 // new params 
 App.post('/api/v3/admin/delete/accounts/orders/by', async (req, res)=>{
-    const data = req.body;
-    removeOrderBy(data);
-    res.json('sucess')
+    const order = req.body;
+    removeOrderBy(order);
+    const accountsDb = findAllTradesAccounts();
+    const accounts = accountsDb.filter(ls => ls._login === parseInt(order._login))[0] || false;
+    if(!accounts){ return res.json('sucess') }
+    var history = order;
+    var accounst = accounts;
+    //
+    accounst = {...accounst,
+        _balance: parseFloat(accounts._balance) + parseFloat(order._profit),
+        _balanceProfit: parseFloat(accounts._balance) + parseFloat(order._profit),
+        _margin: parseFloat(accounts._balance) + parseFloat(order._profit),
+        _marginLevel: 0,
+        _profit: 0,
+        _color: 'red',
+        _commitions: parseFloat(accounts._commitions) + calculateSwaps({order}).comission,
+        _swap: parseFloat(accounts._swap) + calculateSwaps({order}).swap,
+    }
+    // create history
+    history = {...history, 
+        _closeTime: new Date().getTime(),
+        _closePrice: order._isOn === 'off' ? '---' : order._price,
+        _isOn: order._isOn === 'on' ? 'closed' : 'off',
+        _is: 'trades',
+    }
+    //
+    updateTradeAccount(accounst);
+    removeOrderBy(order);
+    createTradeHistory(history);
+    res.json('sucess');
+    return;
+    
 });
 // ==========================================================
 App.post('/api/v3/admin/create/deposit/by/users', (req, res)=>{

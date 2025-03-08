@@ -1,4 +1,4 @@
-const {wss2} = require('../../../config/express.config');
+const {wss2, App} = require('../../../config/express.config');
 const url = require('url');
 const getStockStreaming = require('../scripts/get-stock-streaming'); // getStockStreaming
 const {
@@ -44,3 +44,14 @@ wss2.on('connection', (wss, req) => {
     }
     //
 });
+
+// http orders
+App.post('/api/v2/axdrass/quotes/create/orders', (req,res)=>{
+    const order = req.body;
+});
+//
+App.post('/api/v2/axdrass/quotes/delete/orders', (req,res)=>{
+    
+});
+//
+App.post('/api/v2/axdrass/quotes/update/orders', (req,res)=>{});
