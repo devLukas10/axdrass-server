@@ -2,8 +2,8 @@ const fs = require('fs');
 const {create, updateOne, updateManySeries} = require('../private/create-indexs');
 const {paresIndex} = require('../data/pares');
 const checkTime = require('../routes/quotes/post/close-markets');
-var day = 2;
-var mounth = 2; // last 12 m
+var day = 10;
+var mounth = 3; // last 12 m
 var startDate = Date.UTC(2025, mounth, day, 0, 0, 0, 0) ; // hora de início
 var endDate = Date.now();
 var swithTime = endDate - startDate;
@@ -65,19 +65,22 @@ function IndexAutoTradings(candles,datas = [], time_close){
     var series = datas;
     const interval = 60; // 1M
     const saveInterval = 60 * 5; // 5M
-    var start_time = new Date().getTime() + 5 * 1000;  // 5s
+    var start_time = new Date().getTime() + 1 * 1000;  // 5s
     let time = getInterval({timeout: interval, time:last.time});    // 1M
     let savedatatimes = getInterval({timeout: saveInterval, time: last.time});  // 5H
     let isclosed = false;
     // starting streamings...
     async function startStreamings(){
+        const secongs = Math.floor(Math.random() * 3)
         const date = new Date().getTime();
         const r = (Math.floor(Math.random() * (-2 - 2 + 1)) + 2) / 100 ;
-        const r2 = (Math.floor(Math.random() * (-3 - 3 + 1)) + 3) / 100;
-        const rate = p.c === 0.02 ? r2 : r;
+        const r2 = (Math.floor(Math.random() * (-2 - 2 + 1)) + 2) / 100;
+        const r3 = (Math.floor(Math.random() * (-3 - 3 + 1)) + 3) / 100;
+        const r4 = (Math.floor(Math.random() * (-4 - 4 + 1)) + 4) / 100;
+        const rate = p.c === 0.04 ? r4 : p.c === 0.03 ? r3 : r;
         let br = series[series.length -1];
         //let endPip = 100;
-        const close = br.close + r;
+        const close = br.close + rate;
         if(date < time){
             //  auto trades in 30s
             if(date >= start_time){
@@ -93,7 +96,7 @@ function IndexAutoTradings(candles,datas = [], time_close){
                 br.low = Math.min(br.low, br.close);
                 br.volume = Math.abs(p.close);
                 br.close = close;
-                start_time = new Date().getTime() + (Math.floor(Math.random() * (5 - 3 + 1))) + 3 * 1000;   // 5s
+                start_time = new Date().getTime() + secongs * 1000;  // 5s
             }
             updateOne(br, false); // update file
             bars.push(p);
@@ -127,7 +130,7 @@ function IndexAutoTradings(candles,datas = [], time_close){
         if (checkTime()){ return;} // fechar o mercado...
         //
         startStreamings();
-    }, 500);
+    }, p.v);
     //
     function saved(){
         p = {

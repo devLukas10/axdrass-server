@@ -12,14 +12,14 @@ wss3.on('connection', async (ws, req)=>{
     const {symbol} = params;
     const item = paresIndex.filter(ls => ls._symbol === symbol)[0];
     if (item) {
-        if (checkTime()){ return;} // fechar o mercado...
+        //if (checkTime()){ return;} // fechar o mercado...
         //
         const indexs = findAll(item.path, item._symbol);
         const serie_datas = GroupCandlesByTimes(indexs.slice(-200), interval);
         const klines = GroupCandlesByTimes(indexs.slice(-200), interval);
         const streaming = Streamings[symbol].bars;
         setTimeout(()=>{
-            if (checkTime()){ return;} // fechar o mercado...
+            //if (checkTime()){ return;} // fechar o mercado...
             //
             IndexStreamings(streaming, klines, interval, item._v, serie_datas);
         }, 300);
@@ -78,7 +78,7 @@ wss3.on('connection', async (ws, req)=>{
                 }
             }
             ws.send(JSON.stringify({sms: 'streaming', datas: p, series: serie_datas}));
-        }, 500);
+        }, 200);
         //
         //setTimeout(()=>{clearInterval(intervalSr)}, endDay);
         //
